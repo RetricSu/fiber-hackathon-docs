@@ -41,7 +41,7 @@ Hosted LSP lets a wallet use Fiber channels without running its own Fiber node. 
 
 These resources pin [Fiber v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) to match the draft official guides in [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) is a later release candidate; RPC types and LSP APIs may change between RCs. Do not use this path on mainnet.
 
-The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, use the tagged Fiber guide and the draft pages on that PR. After the PR merges, the official `www.fiber.world/docs` URLs can replace these GitHub links.
+The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, use the tagged Fiber guide and the draft pages on that PR. After the PR merges, the official `www.fiber.world/docs` URLs can replace these GitHub links. After fiber-docs#140 merges, or after the TypeScript SDK publishes a newer release, update the commit-pinned `ea859f9` links and these draft GitHub doc links so they point at the current SDK revision and `www.fiber.world/docs`.
 
 | Resource | Description | Link |
 |----------|-------------|------|
@@ -69,7 +69,7 @@ The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140]
 | Package | Purpose | Link |
 |---------|---------|------|
 | **`@fiber-pay/sdk`** | Community Fiber SDK for application-facing typed APIs (universal + node + browser entrypoints). | [github.com/RetricSu/fiber-pay/tree/master/packages/sdk](https://github.com/RetricSu/fiber-pay/tree/master/packages/sdk) |
-| **`@fiber-pay/react`** | Community high-level React hooks and components for integrating browser payment flows on Fiber. | [github.com/RetricSu/fiber-pay/tree/master/packages/sdk](https://github.com/RetricSu/fiber-pay/tree/master/packages/react) |
+| **`@fiber-pay/react`** | Community high-level React hooks and components for integrating browser payment flows on Fiber. | [packages/react](https://github.com/RetricSu/fiber-pay/tree/master/packages/react) |
 | **`fiber-lsp-sdk` (TypeScript)** | Independently maintained TypeScript SDK for browser and Node.js wallets using Hosted LSP, without running a local Fiber node. Version `0.1.1` requires Node.js 24 or later and targets Fiber v0.11.0-rc1. Maintained by `joii2020`; not an official Fiber or Nervos SDK. | [github.com/joii2020/fiber-lsp-sdk-ts](https://github.com/joii2020/fiber-lsp-sdk-ts/tree/ea859f95095a812160da0c9ca8972baea90b8370) · [npm `0.1.1`](https://www.npmjs.com/package/fiber-lsp-sdk/v/0.1.1) · [integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md) |
 | **`fiber-lab`** | Community devnet CLI reference for tenant setup, external funding, and online and interrupted payments. Check it against the SDK revision you use. Do not copy a flow that signs funding before the wallet verifies the opening commitment, or a chain adapter that cannot return CKB median time. Its pause-and-resume scenario does not establish cross-process payment recovery. | [github.com/joii2020/fiber-lab](https://github.com/joii2020/fiber-lab) |
 
@@ -108,9 +108,9 @@ The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140]
 ## Quick Checklist Before You Build
 
 - [ ] You have CKB testnet CKB from the [faucet](https://faucet.nervos.org/).
-- [ ] You can run a local FNN node or connect to an existing one.
+- [ ] You can run a local FNN node, connect to an existing one, or use the optional Hosted LSP path if you do not want a local node.
 - [ ] You understand the difference between **base-layer CKB transactions** (on-chain, slow, final) and **Fiber payments** (off-channel, fast, requires liquidity).
-- [ ] You know whether your app needs **direct JSON-RPC**, the official **`@ckb-ccc/fiber`** SDK, or a **higher-level framework like CCC**.
+- [ ] You know whether your app needs **direct JSON-RPC**, the official **`@ckb-ccc/fiber`** SDK, a **higher-level framework like CCC**, or the Hosted LSP **`fiber-lsp-sdk`** path.
 - [ ] For browser apps, you have a plan for the WASM runtime size and required COOP/COEP headers.
 
 ---

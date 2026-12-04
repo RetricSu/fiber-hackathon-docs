@@ -135,7 +135,7 @@ At this stage, the main question is no longer “how do I run a node?” but “
 
 - quickly go through the [Toolchain Overview](https://www.fiber.world/docs/build/toolchain)
 - learn the basics from the [JavaScript SDK guide](https://www.fiber.world/docs/build/sdk/js)
-- Use the Javascript SDK to build a [simple game with Fiber micro-payments](https://www.fiber.world/docs/build/simple-game)
+- Use the Javascript SDK to build a [simple game with Fiber micro-payments](https://www.fiber.world/docs/build/gaming/simple-game)
 
 ### What to learn
 
