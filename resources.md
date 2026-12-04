@@ -33,7 +33,7 @@ Fiber Network is a peer-to-peer payment and swap network on CKB, similar in conc
 | **Light Paper** | Protocol motivation and high-level design. | [fiber.world/docs/res/light-paper](https://www.fiber.world/docs/res/light-paper) |
 | **Glossary** | Key terms such as HTLC, PTLC, invoices, and routing concepts. | [fiber.world/docs/res/glossary](https://www.fiber.world/docs/res/glossary) |
 | **RPC Docs** | JSON-RPC methods and parameters for node integration. | [fiber.world/docs/api-reference](https://www.fiber.world/docs/api-reference) |
-| **SDK Docs** | Official SDK entry point for app development. | [fiber.world/docs/build/sdk](https://www.fiber.world/docs/build/sdk) |
+| **SDK Docs** | Official JavaScript SDK guide for app development. | [fiber.world/docs/build/sdk/js](https://www.fiber.world/docs/build/sdk/js) |
 
 ---
 
