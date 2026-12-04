@@ -180,6 +180,7 @@ Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is 
 
 ### Recommended path
 
+- Follow the short [Hosted LSP tutorial](./tutorials/hosted-lsp.md) in this repo.
 - Read the official [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) at tag `v0.11.0-rc1`, or the shorter [draft concept page](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/concept/liquidity/hosted-lsp.mdx) from fiber-docs#140.
 - Most hackathon teams should start with the community [TypeScript SDK](https://github.com/joii2020/fiber-lsp-sdk-ts/tree/ea859f95095a812160da0c9ca8972baea90b8370) (`fiber-lsp-sdk@0.1.1`, Node.js 24 or later) and its [integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md).
 - If you are writing a native wallet, use the official Rust [`fiber-lsp-sdk` crate](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) and the [draft wallet guide](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/build/sdk/hosted-lsp.mdx).
@@ -220,6 +221,7 @@ You can describe the operational risks and integration choices for running a nod
 ## Where to go next
 
 - [resources.md](./resources.md) for available tools and reference links
+- [tutorials/hosted-lsp.md](./tutorials/hosted-lsp.md) for a Hosted LSP path that does not run a local Fiber node
 - [tutorials/fiber-l402.md](./tutorials/fiber-l402.md) for paywall-style integration ideas
 - [tutorials/fiber-game.md](./tutorials/fiber-game.md) for a practical demo flow
 
