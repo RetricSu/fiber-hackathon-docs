@@ -33,7 +33,22 @@ Fiber Network is a peer-to-peer payment and swap network on CKB, similar in conc
 | **Light Paper** | Protocol motivation and high-level design. | [fiber.world/docs/res/light-paper](https://www.fiber.world/docs/res/light-paper) |
 | **Glossary** | Key terms such as HTLC, PTLC, invoices, and routing concepts. | [fiber.world/docs/res/glossary](https://www.fiber.world/docs/res/glossary) |
 | **RPC Docs** | JSON-RPC methods and parameters for node integration. | [fiber.world/docs/api-reference](https://www.fiber.world/docs/api-reference) |
-| **SDK Docs** | Official SDK entry point for app development. | [fiber.world/docs/build/sdk](https://www.fiber.world/docs/build/sdk) |
+| **SDK Docs** | Official JavaScript SDK guide for app development. | [fiber.world/docs/build/sdk/js](https://www.fiber.world/docs/build/sdk/js) |
+
+### Hosted LSP (Fiber v0.11.0-rc1)
+
+Hosted LSP lets a wallet use Fiber channels without running its own Fiber node. This path is for **devnet and testnet evaluation only**. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP.
+
+These resources pin [Fiber v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) to match the draft official guides in [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) is a later release candidate; RPC types and LSP APIs may change between RCs. Do not use this path on mainnet.
+
+The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, use the tagged Fiber guide and the draft pages on that PR. After the PR merges, the official `www.fiber.world/docs` URLs can replace these GitHub links. After fiber-docs#140 merges, or after the TypeScript SDK publishes a newer release, update the commit-pinned `ea859f9` links and these draft GitHub doc links so they point at the current SDK revision and `www.fiber.world/docs`.
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| **Hosted LSP guide** | Official Fiber guide covering architecture, operator setup, tenant registration, and payment buffering. | [docs/lsp.md @ v0.11.0-rc1](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) |
+| **Hosted LSP concept (draft)** | Draft official concept page from fiber-docs#140. | [hosted-lsp.mdx on dev.lsp-1](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/concept/liquidity/hosted-lsp.mdx) |
+| **Run a Hosted LSP (draft)** | Draft official operator setup page from fiber-docs#140. | [operate/hosted-lsp.mdx on dev.lsp-1](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/operate/hosted-lsp.mdx) |
+| **Build a wallet with Hosted LSP (draft)** | Draft official Rust wallet integration guide from fiber-docs#140. | [sdk/hosted-lsp.mdx on dev.lsp-1](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/build/sdk/hosted-lsp.mdx) |
 
 ---
 
@@ -44,6 +59,7 @@ Fiber Network is a peer-to-peer payment and swap network on CKB, similar in conc
 | Package | Purpose | Link |
 |---------|---------|------|
 | **`@ckb-ccc/fiber`** | Official JavaScript/TypeScript SDK for building apps on top of an existing Fiber node. Best starting point for most app integrations. | [fiber.world/docs/build/sdk/js](https://www.fiber.world/docs/build/sdk/js) |
+| **`fiber-lsp-sdk` (Rust)** | Official Rust signer SDK for native wallets that connect to Hosted LSP. Channel signing keys stay on the client. Targets Fiber v0.11.0-rc1. | [crates/fiber-lsp-sdk @ v0.11.0-rc1](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) |
 | **`@nervosnetwork/fiber-js`** | Browser-oriented wrapper around the Fiber runtime. Keep this as a lower-level library for running fiber wasm node. | [npmjs.com/package/@nervosnetwork/fiber-js](https://www.npmjs.com/package/@nervosnetwork/fiber-js) |
 | **`@ckb-ccc/ccc`** | CKBers' Codebase — useful when your app needs wallet, transaction, or asset handling alongside Fiber. | [docs.ckbccc.com](https://docs.ckbccc.com/) |
 | **`@ckb-ccc/connector-react`** | React-based connector UI for CCC wallets. | [npmjs.com/package/@ckb-ccc/connector-react](https://www.npmjs.com/package/@ckb-ccc/connector-react) |
@@ -53,7 +69,9 @@ Fiber Network is a peer-to-peer payment and swap network on CKB, similar in conc
 | Package | Purpose | Link |
 |---------|---------|------|
 | **`@fiber-pay/sdk`** | Community Fiber SDK for application-facing typed APIs (universal + node + browser entrypoints). | [github.com/RetricSu/fiber-pay/tree/master/packages/sdk](https://github.com/RetricSu/fiber-pay/tree/master/packages/sdk) |
-| **`@fiber-pay/react`** | Community high-level React hooks and components for integrating browser payment flows on Fiber. | [github.com/RetricSu/fiber-pay/tree/master/packages/sdk](https://github.com/RetricSu/fiber-pay/tree/master/packages/react) |
+| **`@fiber-pay/react`** | Community high-level React hooks and components for integrating browser payment flows on Fiber. | [packages/react](https://github.com/RetricSu/fiber-pay/tree/master/packages/react) |
+| **`fiber-lsp-sdk` (TypeScript)** | Independently maintained TypeScript SDK for browser and Node.js wallets using Hosted LSP, without running a local Fiber node. Version `0.1.1` requires Node.js 24 or later and targets Fiber v0.11.0-rc1. Maintained by `joii2020`; not an official Fiber or Nervos SDK. | [github.com/joii2020/fiber-lsp-sdk-ts](https://github.com/joii2020/fiber-lsp-sdk-ts/tree/ea859f95095a812160da0c9ca8972baea90b8370) · [npm `0.1.1`](https://www.npmjs.com/package/fiber-lsp-sdk/v/0.1.1) · [integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md) |
+| **`fiber-lab`** | Community devnet CLI reference for tenant setup, external funding, and online and interrupted payments. Check it against the SDK revision you use. Do not copy a flow that signs funding before the wallet verifies the opening commitment, or a chain adapter that cannot return CKB median time. Its pause-and-resume scenario does not establish cross-process payment recovery. | [github.com/joii2020/fiber-lab](https://github.com/joii2020/fiber-lab) |
 
 ---
 
@@ -90,11 +108,11 @@ Fiber Network is a peer-to-peer payment and swap network on CKB, similar in conc
 ## Quick Checklist Before You Build
 
 - [ ] You have CKB testnet CKB from the [faucet](https://faucet.nervos.org/).
-- [ ] You can run a local FNN node or connect to an existing one.
+- [ ] You can run a local FNN node, connect to an existing one, or use the optional Hosted LSP path if you do not want a local node.
 - [ ] You understand the difference between **base-layer CKB transactions** (on-chain, slow, final) and **Fiber payments** (off-channel, fast, requires liquidity).
-- [ ] You know whether your app needs **direct JSON-RPC**, the official **`@ckb-ccc/fiber`** SDK, or a **higher-level framework like CCC**.
+- [ ] You know whether your app needs **direct JSON-RPC**, the official **`@ckb-ccc/fiber`** SDK, a **higher-level framework like CCC**, or the Hosted LSP **`fiber-lsp-sdk`** path.
 - [ ] For browser apps, you have a plan for the WASM runtime size and required COOP/COEP headers.
 
 ---
 
-*Last updated: 2026-06-18*
+*Last updated: 2026-12-04*

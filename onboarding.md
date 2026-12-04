@@ -133,9 +133,9 @@ At this stage, the main question is no longer “how do I run a node?” but “
 
 ### Recommended path
 
-- quickly go through the [SDK overview](https://www.fiber.world/docs/build/sdk)
+- quickly go through the [Toolchain Overview](https://www.fiber.world/docs/build/toolchain)
 - learn the basics from the [JavaScript SDK guide](https://www.fiber.world/docs/build/sdk/js)
-- Use the Javascript SDK to build a [simple game with Fiber micro-payments](https://www.fiber.world/docs/build/simple-game)
+- Use the Javascript SDK to build a [simple game with Fiber micro-payments](https://www.fiber.world/docs/build/gaming/simple-game)
 
 ### What to learn
 
@@ -166,6 +166,39 @@ You can write a small script or prototype that connects to a Fiber node and perf
 
 ---
 
+## Stage 3b: Hosted LSP, Without a Local Node (optional)
+
+**Goal:** Build a wallet or app that uses Fiber without running a Fiber node on the user's device.
+
+This path is optional. Stages 0–3 remain the default for teams that run their own node and use `@ckb-ccc/fiber`. Use Hosted LSP when you want the LSP to host the tenant's channel and payment logic, while the wallet keeps the root key and channel signing keys on the client.
+
+### Version and status
+
+Work through this path on **Fiber v0.11.0-rc1**, on **devnet or testnet** only. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP. These notes match the draft official guides in [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) exists; RPC types and LSP APIs may change between release candidates. Do not use this path on mainnet or with funds you are not prepared to lose.
+
+Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, the live docs site does not have Hosted LSP pages. Use the tagged Fiber guide and the draft pages linked from [resources.md](./resources.md).
+
+### Recommended path
+
+- Follow the short [Hosted LSP tutorial](./tutorials/hosted-lsp.md) in this repo.
+- Read the official [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) at tag `v0.11.0-rc1`, or the shorter [draft concept page](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/concept/liquidity/hosted-lsp.mdx) from fiber-docs#140.
+- Most hackathon teams should start with the community [TypeScript SDK](https://github.com/joii2020/fiber-lsp-sdk-ts/tree/ea859f95095a812160da0c9ca8972baea90b8370) (`fiber-lsp-sdk@0.1.1`, Node.js 24 or later) and its [integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md).
+- If you are writing a native wallet, use the official Rust [`fiber-lsp-sdk` crate](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) and the [draft wallet guide](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/build/sdk/hosted-lsp.mdx).
+
+### What to understand
+
+- The LSP runs a public trampoline node and private channels for registered wallets (tenants). The wallet signs channel updates locally. The LSP holds a separate tenant node key for protocol identity; that key cannot authorize the wallet's channel updates.
+- Registration goes through an operator-controlled endpoint. The app must not ship the operator token. After registration, later RPCs use the **tenant token**.
+- A payment that is still pending is not paid. If the wallet cannot settle in time, the payment can fail.
+- The app must check chain state with a CKB source it trusts independently of the LSP.
+- Open the private channel before you can receive payments. This is not a Lightning just-in-time (JIT) channel.
+
+### Success checkpoint
+
+You can explain how a Hosted LSP wallet differs from running a local Fiber node, and you know whether the TypeScript SDK or the Rust crate is the right starting point for your project.
+
+---
+
 ## Stage 4: Production Readiness (next steps)
 
 **Goal:** Prepare for real usage, not just a local demo.
@@ -173,7 +206,7 @@ You can write a small script or prototype that connects to a Fiber node and perf
 At this point, you should combine application design with operational planning. Think about:
 
 - whether your app needs fast micro-payments, on-chain finality, or both
-- whether users will run their own node or whether your app will operate one on their behalf
+- whether users will run their own node, whether your app will operate a node on their behalf, or whether the wallet will connect to a [Hosted LSP](#stage-3b-hosted-lsp-without-a-local-node-optional)
 - whether this is a browser app, a backend service, or an agent-based workflow
 - how to manage liquidity, channel lifecycle, [backups](https://www.fiber.world/docs/operate/backup) and key security
 
@@ -188,6 +221,7 @@ You can describe the operational risks and integration choices for running a nod
 ## Where to go next
 
 - [resources.md](./resources.md) for available tools and reference links
+- [tutorials/hosted-lsp.md](./tutorials/hosted-lsp.md) for a Hosted LSP path that does not run a local Fiber node
 - [tutorials/fiber-l402.md](./tutorials/fiber-l402.md) for paywall-style integration ideas
 - [tutorials/fiber-game.md](./tutorials/fiber-game.md) for a practical demo flow
 
