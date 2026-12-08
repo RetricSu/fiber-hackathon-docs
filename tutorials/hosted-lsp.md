@@ -2,15 +2,13 @@
 
 This tutorial walks through a Hosted LSP payment on **devnet**: register as a tenant, open a private channel, and send or receive about 1 CKB. The path uses the community TypeScript SDK, so the app does not run a Fiber node on the user's device.
 
-For native wallets, use the official Rust crate and the draft wallet guide linked at the end. This page does not repeat that guide.
+For native wallets, use the official Rust crate and the wallet guide linked at the end. This page does not repeat that guide.
 
 ---
 
 ## Version and status
 
-These steps pin [Fiber v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) to match the draft official guides in [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. Use this path on **devnet or testnet only**. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) is a later release candidate; RPC types and LSP APIs may change between RCs. Do not use this path on mainnet or with funds you are not prepared to lose.
-
-Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, the live docs site does not have Hosted LSP pages. This tutorial links to the tagged Fiber guide and to draft pages on that PR. After the PR merges, the official `www.fiber.world/docs` URLs can replace those GitHub links.
+These steps pin [Fiber v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) to match the official [Hosted LSP guides](https://www.fiber.world/docs/concept/liquidity/hosted-lsp) on `www.fiber.world` and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. Use this path on **devnet or testnet only**. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) is a later release candidate; RPC types and LSP APIs may change between RCs. Do not use this path on mainnet or with funds you are not prepared to lose.
 
 ---
 
@@ -30,7 +28,7 @@ Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is 
 - **Independent CKB checks.** The app must verify funding and settlement against a CKB source it trusts independently of the LSP.
 - **Open the channel first.** The wallet must open the private channel before it can receive payments. This is not a Lightning just-in-time (JIT) channel. To send, the wallet needs balance on its side of the channel. To receive, the trampoline side needs enough inbound liquidity.
 
-Read the official [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) or the shorter [draft concept page](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/concept/liquidity/hosted-lsp.mdx) if you want more protocol detail.
+Read the official [Hosted LSP concept page](https://www.fiber.world/docs/concept/liquidity/hosted-lsp) if you want more protocol detail. For a deeper reference, see Fiber's [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) at tag `v0.11.0-rc1`.
 
 ---
 
@@ -135,7 +133,7 @@ Do not treat `Received`, a buffered incoming payment, or a successful RPC accept
 ## Next Steps
 
 - Follow the full [TypeScript integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md) for session restore, confirmation, and error handling.
-- If you are building a native wallet, use the official Rust [`fiber-lsp-sdk` crate](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) and the [draft wallet guide](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/build/sdk/hosted-lsp.mdx).
+- If you are building a native wallet, use the official Rust [`fiber-lsp-sdk` crate](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) and the [Build a wallet with Hosted LSP](https://www.fiber.world/docs/build/sdk/hosted-lsp) guide.
 - Review [resources.md](../resources.md) for related tools. [fiber-lab](https://github.com/joii2020/fiber-lab) is a community devnet CLI reference. Check it against the SDK revision you use. Do not copy a flow that signs funding before the wallet verifies the opening commitment, or a chain adapter that cannot return CKB median time. Its pause-and-resume scenario does not establish cross-process payment recovery.
 - Return to [onboarding.md](../onboarding.md) if you still need the default “run your own node” path.
 
@@ -145,7 +143,7 @@ Do not treat `Received`, a buffered incoming payment, or a successful RPC accept
 
 If the organizers give you a shared Hosted LSP, skip this appendix and start from their RPC URL, WebSocket URL, and verified public node key.
 
-If you have to run the service yourself, follow the official [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) and the [draft operator page](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/operate/hosted-lsp.mdx) for Fiber v0.11.0-rc1. In short, you will:
+If you have to run the service yourself, follow the official [Run a Hosted LSP](https://www.fiber.world/docs/operate/hosted-lsp) page. For a deeper reference, see Fiber's [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) at tag `v0.11.0-rc1`. In short, you will:
 
 - download or build `fnn` from [v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) with the `lsp` feature enabled
 - add `lsp` to the node services and RPC modules, keep the built-in watchtower enabled, and configure Biscuit keys so the node can authenticate operator and tenant tokens
@@ -155,4 +153,4 @@ Do not start a hackathon app by embedding operator keys in the client. Generate 
 
 ---
 
-*Last updated: 2026-12-04*
+*Last updated: 2026-12-08*

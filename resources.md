@@ -39,16 +39,15 @@ Fiber Network is a peer-to-peer payment and swap network on CKB, similar in conc
 
 Hosted LSP lets a wallet use Fiber channels without running its own Fiber node. This path is for **devnet and testnet evaluation only**. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP.
 
-These resources pin [Fiber v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) to match the draft official guides in [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) is a later release candidate; RPC types and LSP APIs may change between RCs. Do not use this path on mainnet.
-
-The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, use the tagged Fiber guide and the draft pages on that PR. After the PR merges, the official `www.fiber.world/docs` URLs can replace these GitHub links. After fiber-docs#140 merges, or after the TypeScript SDK publishes a newer release, update the commit-pinned `ea859f9` links and these draft GitHub doc links so they point at the current SDK revision and `www.fiber.world/docs`.
+These resources pin [Fiber v0.11.0-rc1](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc1) to match the official [Hosted LSP guides](https://www.fiber.world/docs/concept/liquidity/hosted-lsp) on `www.fiber.world` and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) is a later release candidate; RPC types and LSP APIs may change between RCs. Do not use this path on mainnet.
 
 | Resource | Description | Link |
 |----------|-------------|------|
-| **Hosted LSP guide** | Official Fiber guide covering architecture, operator setup, tenant registration, and payment buffering. | [docs/lsp.md @ v0.11.0-rc1](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) |
-| **Hosted LSP concept (draft)** | Draft official concept page from fiber-docs#140. | [hosted-lsp.mdx on dev.lsp-1](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/concept/liquidity/hosted-lsp.mdx) |
-| **Run a Hosted LSP (draft)** | Draft official operator setup page from fiber-docs#140. | [operate/hosted-lsp.mdx on dev.lsp-1](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/operate/hosted-lsp.mdx) |
-| **Build a wallet with Hosted LSP (draft)** | Draft official Rust wallet integration guide from fiber-docs#140. | [sdk/hosted-lsp.mdx on dev.lsp-1](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/build/sdk/hosted-lsp.mdx) |
+| **Hosted LSP concept** | Official docs page: how wallets use Fiber channels, sign updates locally, and settle pending payments after reconnecting. | [fiber.world/docs/concept/liquidity/hosted-lsp](https://www.fiber.world/docs/concept/liquidity/hosted-lsp) |
+| **Build a wallet with Hosted LSP** | Official docs page: native wallet integration with the Rust signer SDK, JSON-RPC, and an independent CKB data source. | [fiber.world/docs/build/sdk/hosted-lsp](https://www.fiber.world/docs/build/sdk/hosted-lsp) |
+| **Run a Hosted LSP** | Official docs page: set up Hosted LSP on a Fiber release candidate, verify the service, and register wallets. | [fiber.world/docs/operate/hosted-lsp](https://www.fiber.world/docs/operate/hosted-lsp) |
+| **Fiber LSP SDK for TypeScript** | Official docs page for the independently maintained TypeScript SDK for browser and Node.js wallets using Hosted LSP. | [fiber.world/docs/build/community-sdk/fiber-lsp-sdk](https://www.fiber.world/docs/build/community-sdk/fiber-lsp-sdk) |
+| **Hosted LSP guide (deep dive)** | Fiber repository guide covering architecture, operator setup, tenant registration, and payment buffering. | [docs/lsp.md @ v0.11.0-rc1](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) |
 
 ---
 
@@ -115,4 +114,4 @@ The live docs site does not yet publish Hosted LSP pages. Until [fiber-docs#140]
 
 ---
 
-*Last updated: 2026-12-04*
+*Last updated: 2026-12-08*
