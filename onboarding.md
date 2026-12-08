@@ -174,16 +174,14 @@ This path is optional. Stages 0–3 remain the default for teams that run their 
 
 ### Version and status
 
-Work through this path on **Fiber v0.11.0-rc1**, on **devnet or testnet** only. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP. These notes match the draft official guides in [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) exists; RPC types and LSP APIs may change between release candidates. Do not use this path on mainnet or with funds you are not prepared to lose.
-
-Until [fiber-docs#140](https://github.com/nervosnetwork/fiber-docs/pull/140) is merged, the live docs site does not have Hosted LSP pages. Use the tagged Fiber guide and the draft pages linked from [resources.md](./resources.md).
+Work through this path on **Fiber v0.11.0-rc1**, on **devnet or testnet** only. The stable [v0.10.1](https://github.com/nervosnetwork/fiber/releases/tag/v0.10.1) release does not include Hosted LSP. These notes match the official [Hosted LSP guides](https://www.fiber.world/docs/concept/liquidity/hosted-lsp) on `www.fiber.world` and the community TypeScript SDK `fiber-lsp-sdk@0.1.1`. [v0.11.0-rc2](https://github.com/nervosnetwork/fiber/releases/tag/v0.11.0-rc2) exists; RPC types and LSP APIs may change between release candidates. Do not use this path on mainnet or with funds you are not prepared to lose.
 
 ### Recommended path
 
 - Follow the short [Hosted LSP tutorial](./tutorials/hosted-lsp.md) in this repo.
-- Read the official [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) at tag `v0.11.0-rc1`, or the shorter [draft concept page](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/concept/liquidity/hosted-lsp.mdx) from fiber-docs#140.
-- Most hackathon teams should start with the community [TypeScript SDK](https://github.com/joii2020/fiber-lsp-sdk-ts/tree/ea859f95095a812160da0c9ca8972baea90b8370) (`fiber-lsp-sdk@0.1.1`, Node.js 24 or later) and its [integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md).
-- If you are writing a native wallet, use the official Rust [`fiber-lsp-sdk` crate](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) and the [draft wallet guide](https://github.com/joii2020/fiber-docs/blob/dev.lsp-1/content/docs/build/sdk/hosted-lsp.mdx).
+- Read the official [Hosted LSP concept page](https://www.fiber.world/docs/concept/liquidity/hosted-lsp). For a deeper protocol reference, see Fiber's [Hosted LSP guide](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc1/docs/lsp.md) at tag `v0.11.0-rc1`.
+- Most hackathon teams should start with the community [TypeScript SDK](https://github.com/joii2020/fiber-lsp-sdk-ts/tree/ea859f95095a812160da0c9ca8972baea90b8370) (`fiber-lsp-sdk@0.1.1`, Node.js 24 or later) and its [integration guide](https://github.com/joii2020/fiber-lsp-sdk-ts/blob/ea859f95095a812160da0c9ca8972baea90b8370/docs/integration.md). The official docs also list this SDK on [Fiber LSP SDK for TypeScript](https://www.fiber.world/docs/build/community-sdk/fiber-lsp-sdk).
+- If you are writing a native wallet, use the official Rust [`fiber-lsp-sdk` crate](https://github.com/nervosnetwork/fiber/tree/v0.11.0-rc1/crates/fiber-lsp-sdk) and the [Build a wallet with Hosted LSP](https://www.fiber.world/docs/build/sdk/hosted-lsp) guide.
 
 ### What to understand
 
